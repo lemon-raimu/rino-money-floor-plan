@@ -18,6 +18,10 @@
 
 ## 起動方法
 
+**Windowsの方へ：** `start-windows.bat` をダブルクリックするだけで起動できます。詳しい手順は [docs/SETUP_WINDOWS.md](docs/SETUP_WINDOWS.md) を見てください。
+
+その他の環境では:
+
 ```bash
 npm install
 npm run dev
