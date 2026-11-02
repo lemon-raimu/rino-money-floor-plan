@@ -444,3 +444,63 @@ h2 {
     grid-template-rows: repeat(6, 104px);
   }
 }
+
+/* スマホ・タブレットで、入力しながら結果が見える下部バー */
+.mobile-summary {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .app-shell {
+    padding-bottom: 96px;
+  }
+
+  #diagnosis {
+    scroll-margin-top: 16px;
+  }
+
+  .mobile-summary {
+    position: fixed;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    left: 12px;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    color: var(--charcoal);
+    text-decoration: none;
+    background: var(--paper);
+    border: 1px solid var(--greige);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+  }
+
+  .mobile-summary span {
+    display: grid;
+    min-width: 0;
+  }
+
+  .mobile-summary small {
+    color: var(--muted);
+    font-size: 0.68rem;
+  }
+
+  .mobile-summary strong {
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+
+  .mobile-summary strong.is-negative {
+    color: var(--wood);
+  }
+
+  .mobile-summary .mobile-summary-link {
+    color: var(--wood);
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+}

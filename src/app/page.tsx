@@ -196,7 +196,7 @@ export default function Home() {
             </div>
           </section>
 
-          <section className="diagnosis-box">
+          <section className="diagnosis-box" id="diagnosis">
             <p className="eyebrow">Rino式診断</p>
             <h2>今月のお金の間取り</h2>
             <p className="diagnosis-copy">{diagnosis.summary}</p>
@@ -229,6 +229,24 @@ export default function Home() {
           </section>
         </aside>
       </section>
+
+      <a className="mobile-summary" href="#diagnosis" aria-label="診断結果へ移動">
+        <span>
+          <small>月の余白</small>
+          <strong className={diagnosis.monthlyBalance < 0 ? "is-negative" : undefined}>
+            {formatYen(diagnosis.monthlyBalance)}
+          </strong>
+        </span>
+        <span>
+          <small>固定費比率</small>
+          <strong>{formatPercent(diagnosis.fixedCostRatio)}</strong>
+        </span>
+        <span>
+          <small>貯蓄率</small>
+          <strong>{formatPercent(diagnosis.savingsRate)}</strong>
+        </span>
+        <span className="mobile-summary-link">診断を見る ↓</span>
+      </a>
     </main>
   );
 }
